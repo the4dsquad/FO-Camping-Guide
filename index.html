@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Camping Guide - Fredy's Outdoor Campmeet #1</title>
+  <meta name="description" content="Digital flipbook Camping Guide Fredy's Outdoor Campmeet #1. Wood Forest, Cikole, Lembang, 3–5 Juli 2026." />
+  <meta name="theme-color" content="#2f3d2f" />
+  <meta property="og:title" content="Camping Guide - Fredy's Outdoor Campmeet #1" />
+  <meta property="og:description" content="Buku digital FO Campmeet #1 dengan efek buka halaman." />
+  <meta property="og:image" content="assets/pages/page-01.jpg" />
+  <script src="https://cdn.jsdelivr.net/npm/page-flip/dist/js/page-flip.browser.min.js"></script>
+  <style>
+    :root {
+      --bg: #e8dfcf;
+      --paper: #f7f1e6;
+      --panel: rgba(31, 42, 31, .90);
+      --panel-soft: rgba(255, 255, 255, .88);
+      --text: #1e271f;
+      --muted: #64705f;
+      --accent: #43583f;
+      --accent-2: #87946d;
+      --line: rgba(45, 55, 42, .16);
+      --shadow: rgba(0, 0, 0, .22);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 15% 10%, rgba(255,255,255,.45), transparent 26%),
+        radial-gradient(circle at 85% 20%, rgba(67,88,63,.22), transparent 32%),
+        linear-gradient(180deg, #efe7d9 0%, #d5cab7 100%);
+      overflow: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .16;
+      background-image:
+        linear-gradient(90deg, rgba(0,0,0,.05) 1px, transparent 1px),
+        linear-gradient(rgba(0,0,0,.05) 1px, transparent 1px);
+      background-size: 42px 42px;
+      mask-image: linear-gradient(180deg, transparent, black 20%, black 80%, transparent);
+    }
+
+    .app {
+      height: 100%;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      min-height: 0;
+      position: relative;
+      z-index: 1;
+    }
+
+    .topbar {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 16px;
+      background: var(--panel);
+      color: #fff;
+      box-shadow: 0 8px 24px rgba(0,0,0,.16);
+      backdrop-filter: blur(10px);
+      z-index: 10;
+    }
+
+    .brand { min-width: 0; display: flex; align-items: center; gap: 12px; }
+    .mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #f6efdf, #9ca985);
+      display: grid;
+      place-items: center;
+      color: #263426;
+      font-weight: 900;
+      letter-spacing: -1px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 8px 18px rgba(0,0,0,.18);
+      flex: 0 0 auto;
+    }
+    .brand h1 { font-size: 18px; margin: 0; line-height: 1.15; }
+    .brand p { margin: 3px 0 0; font-size: 12px; color: rgba(255,255,255,.78); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .top-actions, .nav-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+
+    button, .btn, select {
+      border: 0;
+      background: #fff;
+      color: #263426;
+      padding: 10px 13px;
+      border-radius: 999px;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      box-shadow: 0 5px 14px rgba(0,0,0,.13);
+      transition: transform .15s ease, opacity .15s ease, background .15s ease;
+      min-height: 40px;
+    }
+    button:hover, .btn:hover { transform: translateY(-1px); }
+    button:active, .btn:active { transform: translateY(0); }
+    button.secondary, .btn.secondary, select.secondary {
+      color: #fff;
+      background: rgba(255,255,255,.12);
+      border: 1px solid rgba(255,255,255,.20);
+      box-shadow: none;
+    }
+    button.icon { width: 42px; padding: 0; font-size: 17px; }
+    button:disabled { opacity: .38; cursor: not-allowed; transform: none; }
+    select { appearance: none; padding-right: 32px; background-image: linear-gradient(45deg, transparent 50%, #263426 50%), linear-gradient(135deg, #263426 50%, transparent 50%); background-position: calc(100% - 17px) 17px, calc(100% - 12px) 17px; background-size: 5px 5px; background-repeat: no-repeat; }
+
+    .stage-wrap {
+      min-height: 0;
+      display: grid;
+      grid-template-rows: 1fr auto;
+      gap: 10px;
+      padding: 14px;
+    }
+
+    .stage {
+      position: relative;
+      min-height: 0;
+      border-radius: 28px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 8%, rgba(255,255,255,.75), transparent 28%),
+        linear-gradient(180deg, rgba(255,255,255,.52), rgba(255,255,255,.20));
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.55), 0 22px 58px rgba(0,0,0,.15);
+    }
+
+    .table-surface {
+      position: absolute;
+      left: 50%;
+      bottom: 3%;
+      width: min(80%, 980px);
+      height: 26px;
+      transform: translateX(-50%);
+      border-radius: 50%;
+      background: rgba(30, 38, 30, .13);
+      filter: blur(12px);
+      pointer-events: none;
+    }
+
+    #book-container {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      perspective: 1600px;
+    }
+
+    #book {
+      margin: 0 auto;
+      filter: drop-shadow(0 20px 28px rgba(0,0,0,.25));
+      transform-origin: center center;
+      transition: transform .18s ease;
+    }
+
+    .page { background: #fff; overflow: hidden; }
+    .page::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(90deg, rgba(0,0,0,.12), transparent 7%, transparent 93%, rgba(0,0,0,.10));
+      opacity: .18;
+    }
+    .page img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      background: #fff;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .loading {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 12px;
+      color: var(--muted);
+      font-weight: 800;
+      z-index: 4;
+      background: rgba(247,241,230,.55);
+      backdrop-filter: blur(2px);
+    }
+    .spinner { width: 38px; height: 38px; border-radius: 50%; border: 4px solid rgba(67,88,63,.18); border-top-color: var(--accent); animation: spin 1s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .thumbs-panel {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255,255,255,.68);
+      border: 1px solid rgba(255,255,255,.55);
+      border-radius: 22px;
+      padding: 10px;
+      box-shadow: 0 8px 26px rgba(0,0,0,.08);
+      backdrop-filter: blur(10px);
+    }
+    .progress-wrap { min-width: 130px; }
+    .page-indicator { font-weight: 900; color: var(--accent); font-size: 13px; white-space: nowrap; }
+    .progress { height: 7px; border-radius: 999px; background: rgba(67,88,63,.16); overflow: hidden; margin-top: 6px; }
+    .progress > span { display: block; height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); border-radius: inherit; transition: width .25s ease; }
+
+    .thumbs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 2px 2px 6px;
+      scrollbar-width: thin;
+      scroll-behavior: smooth;
+    }
+    .thumb {
+      flex: 0 0 auto;
+      width: 52px;
+      height: 78px;
+      border-radius: 10px;
+      border: 2px solid transparent;
+      padding: 0;
+      overflow: hidden;
+      background: #fff;
+      box-shadow: 0 5px 12px rgba(0,0,0,.12);
+      position: relative;
+      min-height: 0;
+    }
+    .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .thumb span { position: absolute; right: 3px; bottom: 3px; background: rgba(31,42,31,.86); color: #fff; font-size: 10px; border-radius: 999px; padding: 1px 5px; }
+    .thumb.active { border-color: #30422f; transform: translateY(-2px); }
+
+    .bottom-controls {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      align-items: center;
+      padding: 0 14px 14px;
+    }
+    .nav-card {
+      background: var(--panel-soft);
+      border-radius: 20px;
+      padding: 10px;
+      box-shadow: 0 8px 26px rgba(0,0,0,.09);
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .hint { color: var(--muted); font-size: 13px; line-height: 1.4; }
+    .hint strong { color: var(--text); }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,.52); z-index: 50; display: none; align-items: center; justify-content: center; padding: 18px;
+    }
+    .modal { width: min(620px, 100%); max-height: min(720px, 92vh); overflow: auto; background: #f9f3e8; border-radius: 24px; padding: 18px; box-shadow: 0 24px 80px rgba(0,0,0,.28); }
+    .modal header { display: flex; justify-content: space-between; gap: 12px; align-items: center; margin-bottom: 12px; }
+    .modal h2 { margin: 0; font-size: 20px; }
+    .toc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .toc-item { text-align: left; border-radius: 14px; background: #fff; border: 1px solid var(--line); box-shadow: none; justify-content: flex-start; padding: 12px; }
+    .toc-item small { display: block; color: var(--muted); font-weight: 700; margin-top: 2px; }
+
+    .toast { position: fixed; left: 50%; bottom: calc(18px + var(--safe-bottom)); transform: translateX(-50%) translateY(20px); opacity: 0; pointer-events: none; transition: .2s ease; background: rgba(31,42,31,.94); color: #fff; padding: 11px 15px; border-radius: 999px; z-index: 80; font-weight: 800; box-shadow: 0 12px 30px rgba(0,0,0,.22); }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 900px) {
+      body { overflow: hidden; }
+      .topbar { grid-template-columns: 1fr; padding: 10px 12px; gap: 10px; }
+      .top-actions { justify-content: stretch; display: grid; grid-template-columns: repeat(4, 1fr); }
+      .top-actions .btn, .top-actions button { width: 100%; font-size: 12px; padding: 8px 8px; min-height: 36px; }
+      .brand h1 { font-size: 16px; }
+      .brand p { font-size: 11px; }
+      .mark { width: 36px; height: 36px; border-radius: 12px; }
+      .stage-wrap { padding: 10px; gap: 8px; }
+      .stage { border-radius: 20px; }
+      #book-container { padding: 8px; }
+      .thumbs-panel { grid-template-columns: 1fr; gap: 8px; border-radius: 18px; }
+      .progress-wrap { display: flex; align-items: center; gap: 10px; min-width: 0; }
+      .progress { flex: 1; margin-top: 0; }
+      .bottom-controls { grid-template-columns: 1fr; padding: 0 10px calc(10px + var(--safe-bottom)); }
+      .nav-card { justify-content: center; padding: 8px; }
+      .hint { text-align: center; }
+      .toc-grid { grid-template-columns: 1fr; }
+      button, .btn, select { font-size: 13px; min-height: 38px; padding: 9px 11px; }
+    }
+
+    @media (max-width: 520px) {
+      .top-actions { grid-template-columns: repeat(2, 1fr); }
+      .stage-wrap { padding: 8px; }
+      .thumb { width: 44px; height: 66px; }
+      .nav-card button { flex: 1 1 30%; }
+      .hint { font-size: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="mark">FO</div>
+        <div>
+          <h1>Camping Guide — Fredy's Outdoor Campmeet #1</h1>
+          <p>Wood Forest, Cikole, Lembang • 3–5 Juli 2026</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button class="secondary" id="tocBtn" type="button">Daftar Isi</button>
+        <button class="secondary" id="shareBtn" type="button">Share</button>
+        <button class="secondary" id="fullBtn" type="button">Fullscreen</button>
+        <a class="btn" href="assets/camping-guide-fo-campmeet-1.pdf" download>Download PDF</a>
+      </div>
+    </header>
+
+    <main class="stage-wrap">
+      <section class="stage" id="stage">
+        <div class="table-surface"></div>
+        <div class="loading" id="loading"><div class="spinner"></div><div>Menyiapkan buku digital…</div></div>
+        <div id="book-container"><div id="book"></div></div>
+      </section>
+
+      <section class="thumbs-panel">
+        <div class="progress-wrap">
+          <div class="page-indicator" id="pageIndicator">Hal. 1 / 14</div>
+          <div class="progress"><span id="progressBar"></span></div>
+        </div>
+        <div class="thumbs" id="thumbs" aria-label="Thumbnail halaman"></div>
+        <div class="nav-actions">
+          <select class="secondary" id="zoomSelect" aria-label="Zoom">
+            <option value="1">Zoom 100%</option>
+            <option value="1.15">Zoom 115%</option>
+            <option value="1.3">Zoom 130%</option>
+          </select>
+        </div>
+      </section>
+    </main>
+
+    <footer class="bottom-controls">
+      <div class="nav-card">
+        <button id="firstBtn" class="secondary" type="button">Awal</button>
+        <button id="prevBtn" type="button">← Prev</button>
+        <button id="nextBtn" type="button">Next →</button>
+        <button id="lastBtn" class="secondary" type="button">Akhir</button>
+      </div>
+      <div class="hint"><strong>Tips:</strong> drag/geser sudut halaman buat efek buka buku. Keyboard: panah kiri/kanan. Di HP otomatis 1 halaman.</div>
+    </footer>
+  </div>
+
+  <div class="modal-backdrop" id="tocModal" role="dialog" aria-modal="true" aria-labelledby="tocTitle">
+    <div class="modal">
+      <header>
+        <h2 id="tocTitle">Daftar Isi</h2>
+        <button id="closeToc" type="button">Tutup</button>
+      </header>
+      <div class="toc-grid" id="tocGrid"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Link disalin</div>
+
+  <script>
+    const totalPages = 14;
+    const pageTitles = [
+      'Cover Camping Guide', 'Brought to You By', 'Rules of Two & Dresscode', 'QnA',
+      'Do & Don\'t Bagian 1', 'Do & Don\'t Bagian 2', 'Rundown', 'Data & Mapping Tenda',
+      'Denah Kavling', 'Rules Face Painting', 'Rules Little Campers', 'Rules Fredy Hell\'s Kitchen',
+      'Rules Mommy Setup Flysheet', 'Closing'
+    ];
+    const pages = Array.from({ length: totalPages }, (_, i) => `assets/pages/page-${String(i + 1).padStart(2, '0')}.jpg`);
+    const thumbs = Array.from({ length: totalPages }, (_, i) => `assets/thumbs/page-${String(i + 1).padStart(2, '0')}.jpg`);
+
+    const bookEl = document.getElementById('book');
+    const loadingEl = document.getElementById('loading');
+    const indicatorEl = document.getElementById('pageIndicator');
+    const progressBar = document.getElementById('progressBar');
+    const thumbsEl = document.getElementById('thumbs');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const firstBtn = document.getElementById('firstBtn');
+    const lastBtn = document.getElementById('lastBtn');
+    const fullBtn = document.getElementById('fullBtn');
+    const shareBtn = document.getElementById('shareBtn');
+    const zoomSelect = document.getElementById('zoomSelect');
+    const tocBtn = document.getElementById('tocBtn');
+    const tocModal = document.getElementById('tocModal');
+    const tocGrid = document.getElementById('tocGrid');
+    const closeToc = document.getElementById('closeToc');
+    const toast = document.getElementById('toast');
+
+    let pageFlip;
+    let currentZoom = 1;
+
+    function buildPages() {
+      bookEl.innerHTML = '';
+      pages.forEach((src, index) => {
+        const page = document.createElement('div');
+        page.className = 'page';
+        const img = document.createElement('img');
+        img.src = src;
+        img.alt = `Camping Guide halaman ${index + 1}: ${pageTitles[index]}`;
+        img.loading = index < 2 ? 'eager' : 'lazy';
+        page.appendChild(img);
+        bookEl.appendChild(page);
+      });
+    }
+
+    function buildThumbs() {
+      thumbsEl.innerHTML = '';
+      thumbs.forEach((src, index) => {
+        const b = document.createElement('button');
+        b.className = 'thumb';
+        b.type = 'button';
+        b.title = `Halaman ${index + 1}: ${pageTitles[index]}`;
+        b.innerHTML = `<img src="${src}" alt="Thumbnail halaman ${index + 1}" loading="lazy"><span>${index + 1}</span>`;
+        b.addEventListener('click', () => pageFlip && pageFlip.flip(index));
+        thumbsEl.appendChild(b);
+      });
+    }
+
+    function buildToc() {
+      tocGrid.innerHTML = '';
+      pageTitles.forEach((title, index) => {
+        const b = document.createElement('button');
+        b.className = 'toc-item';
+        b.type = 'button';
+        b.innerHTML = `<span>${title}</span><small>Halaman ${index + 1}</small>`;
+        b.addEventListener('click', () => { tocModal.style.display = 'none'; pageFlip && pageFlip.flip(index); });
+        tocGrid.appendChild(b);
+      });
+    }
+
+    function createFlipbook() {
+      const container = document.getElementById('book-container');
+      const mobile = window.innerWidth <= 900;
+      const viewerWidth = container.clientWidth;
+      const viewerHeight = container.clientHeight;
+      const pageRatio = 768 / 1200;
+
+      const maxBookWidth = mobile ? Math.min(viewerWidth - 10, 560) : Math.min(viewerWidth - 20, 1180);
+      const maxBookHeight = viewerHeight - 12;
+      let pageHeight = Math.min(maxBookHeight, mobile ? 760 : 840);
+      let pageWidth = pageHeight * pageRatio;
+
+      if (mobile) {
+        if (pageWidth > maxBookWidth) { pageWidth = maxBookWidth; pageHeight = pageWidth / pageRatio; }
+      } else if (pageWidth * 2 > maxBookWidth) {
+        pageWidth = maxBookWidth / 2;
+        pageHeight = pageWidth / pageRatio;
+      }
+
+      const current = pageFlip ? pageFlip.getCurrentPageIndex() : 0;
+      if (pageFlip) pageFlip.destroy();
+      buildPages();
+
+      pageFlip = new St.PageFlip(bookEl, {
+        width: pageWidth,
+        height: pageHeight,
+        size: 'fixed',
+        showCover: true,
+        mobileScrollSupport: true,
+        swipeDistance: 25,
+        flippingTime: 760,
+        usePortrait: true,
+        autoSize: false,
+        maxShadowOpacity: 0.42,
+        drawShadow: true,
+        startPage: Math.min(current, totalPages - 1),
+      });
+
+      pageFlip.loadFromHTML(document.querySelectorAll('#book .page'));
+      pageFlip.on('flip', () => { playFlipSound(); updateUI(); });
+      pageFlip.on('init', () => { loadingEl.style.display = 'none'; updateUI(); });
+      updateZoom();
+      updateUI();
+    }
+
+    function updateZoom() {
+      bookEl.style.transform = `scale(${currentZoom})`;
+    }
+
+    function updateUI() {
+      if (!pageFlip) return;
+      const current = pageFlip.getCurrentPageIndex();
+      indicatorEl.textContent = `Hal. ${current + 1} / ${totalPages}`;
+      progressBar.style.width = `${((current + 1) / totalPages) * 100}%`;
+      prevBtn.disabled = firstBtn.disabled = current <= 0;
+      nextBtn.disabled = lastBtn.disabled = current >= totalPages - 1;
+
+      [...thumbsEl.children].forEach((el, idx) => el.classList.toggle('active', idx === current));
+      const active = thumbsEl.children[current];
+      if (active) active.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
+    }
+
+    let audioCtx;
+    function playFlipSound() {
+      try {
+        audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+        const o = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        o.type = 'triangle';
+        o.frequency.setValueAtTime(380, audioCtx.currentTime);
+        o.frequency.exponentialRampToValueAtTime(170, audioCtx.currentTime + .06);
+        g.gain.setValueAtTime(.025, audioCtx.currentTime);
+        g.gain.exponentialRampToValueAtTime(.0001, audioCtx.currentTime + .08);
+        o.connect(g).connect(audioCtx.destination);
+        o.start(); o.stop(audioCtx.currentTime + .08);
+      } catch(e) {}
+    }
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 1600);
+    }
+
+    prevBtn.addEventListener('click', () => pageFlip && pageFlip.flipPrev());
+    nextBtn.addEventListener('click', () => pageFlip && pageFlip.flipNext());
+    firstBtn.addEventListener('click', () => pageFlip && pageFlip.flip(0));
+    lastBtn.addEventListener('click', () => pageFlip && pageFlip.flip(totalPages - 1));
+    zoomSelect.addEventListener('change', e => { currentZoom = Number(e.target.value); updateZoom(); });
+
+    fullBtn.addEventListener('click', async () => {
+      try {
+        if (!document.fullscreenElement) {
+          await document.documentElement.requestFullscreen();
+          fullBtn.textContent = 'Exit Full';
+        } else {
+          await document.exitFullscreen();
+          fullBtn.textContent = 'Fullscreen';
+        }
+      } catch(e) { showToast('Fullscreen tidak didukung browser ini'); }
+    });
+
+    shareBtn.addEventListener('click', async () => {
+      const data = { title: document.title, text: 'Camping Guide FO Campmeet #1', url: location.href };
+      try {
+        if (navigator.share) await navigator.share(data);
+        else { await navigator.clipboard.writeText(location.href); showToast('Link disalin'); }
+      } catch(e) {}
+    });
+
+    tocBtn.addEventListener('click', () => { tocModal.style.display = 'flex'; });
+    closeToc.addEventListener('click', () => { tocModal.style.display = 'none'; });
+    tocModal.addEventListener('click', e => { if (e.target === tocModal) tocModal.style.display = 'none'; });
+
+    window.addEventListener('keydown', (e) => {
+      if (!pageFlip) return;
+      if (e.key === 'ArrowLeft') pageFlip.flipPrev();
+      if (e.key === 'ArrowRight') pageFlip.flipNext();
+      if (e.key === 'Escape') tocModal.style.display = 'none';
+    });
+
+    let resizeTimer;
+    window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(createFlipbook, 180); });
+
+    buildThumbs();
+    buildToc();
+    window.addEventListener('load', () => setTimeout(createFlipbook, 60));
+  </script>
+</body>
+</html>
